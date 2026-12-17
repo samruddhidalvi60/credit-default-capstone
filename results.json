@@ -1,0 +1,493 @@
+{
+ "raw_rows": 30000,
+ "raw_cols": 25,
+ "missing": 0,
+ "duplicates": 35,
+ "odd_education": 345,
+ "odd_marriage": 54,
+ "rows": 29965,
+ "default_rate": 0.22125813449023862,
+ "medians": {
+  "0": {
+   "LIMIT_BAL": 150000.0,
+   "AGE": 34.0,
+   "UTILISATION": 0.26875,
+   "PAY_RATIO": 0.13340167685717425
+  },
+  "1": {
+   "LIMIT_BAL": 90000.0,
+   "AGE": 34.0,
+   "UTILISATION": 0.4939027777777778,
+   "PAY_RATIO": 0.06484116270503759
+  }
+ },
+ "groups": {
+  "MONTHS_LATE": {
+   "0": [
+    19918,
+    0.11713023395923286
+   ],
+   "1": [
+    4405,
+    0.2987514188422247
+   ],
+   "2": [
+    1899,
+    0.3875724065297525
+   ],
+   "3": [
+    1154,
+    0.5086655112651647
+   ],
+   "4": [
+    951,
+    0.573080967402734
+   ],
+   "5": [
+    298,
+    0.5738255033557047
+   ],
+   "6": [
+    1340,
+    0.7029850746268657
+   ]
+  },
+  "EDUCATION": {
+   "1": [
+    10563,
+    0.19236959197197767
+   ],
+   "2": [
+    14019,
+    0.23739211070689778
+   ],
+   "3": [
+    4915,
+    0.25167853509664295
+   ],
+   "4": [
+    468,
+    0.07051282051282051
+   ]
+  },
+  "SEX": {
+   "1": [
+    11874,
+    0.2416203469765875
+   ],
+   "2": [
+    18091,
+    0.20789342767121774
+   ]
+  },
+  "AGE_GROUP": {
+   "21-29": [
+    9603,
+    0.22867853795688847
+   ],
+   "30-39": [
+    11226,
+    0.20265455193301266
+   ],
+   "40-49": [
+    6456,
+    0.22939900867410162
+   ],
+   "50+": [
+    2680,
+    0.25298507462686565
+   ]
+  }
+ },
+ "corr": {
+  "MONTHS_LATE": 0.38791557493417567,
+  "MAX_DELAY": 0.32099576444192074,
+  "UTILISATION": 0.07287768459299143,
+  "AGE": 0.004825874560429935,
+  "AVG_BILL": -0.027105198004867905,
+  "PAY_RATIO": -0.1106504889732024,
+  "LIMIT_BAL": -0.16982082056735714,
+  "AVG_PAID": -0.17468017331561356
+ },
+ "tests": [
+  {
+   "variable": "SEX",
+   "test": "Chi-square",
+   "statistic": 47.13112674398994,
+   "p_value": 6.6392887616462755e-12,
+   "effect_name": "Cramer's V",
+   "effect": 0.03965945758754768,
+   "significant": true
+  },
+  {
+   "variable": "EDUCATION",
+   "test": "Chi-square",
+   "statistic": 160.46034641045537,
+   "p_value": 1.4580892708563812e-34,
+   "effect_name": "Cramer's V",
+   "effect": 0.07317735733758937,
+   "significant": true
+  },
+  {
+   "variable": "MARRIAGE",
+   "test": "Chi-square",
+   "statistic": 27.488740355021207,
+   "p_value": 1.073731946266748e-06,
+   "effect_name": "Cramer's V",
+   "effect": 0.03028797781905888,
+   "significant": true
+  },
+  {
+   "variable": "LIMIT_BAL",
+   "test": "Mann-Whitney U",
+   "statistic": 59106682.5,
+   "p_value": 6.146108234810493e-190,
+   "effect_name": "Rank-biserial",
+   "effect": -0.23590871498836052,
+   "significant": true
+  },
+  {
+   "variable": "AGE",
+   "test": "Mann-Whitney U",
+   "statistic": 77874426.5,
+   "p_value": 0.403513064183177,
+   "effect_name": "Rank-biserial",
+   "effect": 0.00670800825151141,
+   "significant": false
+  },
+  {
+   "variable": "UTILISATION",
+   "test": "Mann-Whitney U",
+   "statistic": 85195531.5,
+   "p_value": 1.740962859352961e-36,
+   "effect_name": "Rank-biserial",
+   "effect": 0.10135031078904833,
+   "significant": true
+  },
+  {
+   "variable": "PAY_RATIO",
+   "test": "Mann-Whitney U",
+   "statistic": 65470490.5,
+   "p_value": 9.010765303489244e-82,
+   "effect_name": "Rank-biserial",
+   "effect": -0.15364170174011493,
+   "significant": true
+  }
+ ],
+ "split": [
+  17979,
+  5993,
+  5993
+ ],
+ "n_features": 25,
+ "best_params": {
+  "learning_rate": 0.03,
+  "max_leaf_nodes": 15,
+  "min_samples_leaf": 100
+ },
+ "comparison": {
+  "Baseline": {
+   "ROC_AUC": 0.5,
+   "ROC_AUC_sd": 0.0,
+   "PR_AUC": 0.22125812794621127,
+   "Brier": 0.17230297723554244
+  },
+  "Logistic Regression": {
+   "ROC_AUC": 0.7589461244241473,
+   "ROC_AUC_sd": 0.005327193915243581,
+   "PR_AUC": 0.504947974834602,
+   "Brier": 0.141242345671263
+  },
+  "Random Forest": {
+   "ROC_AUC": 0.7844444805539386,
+   "ROC_AUC_sd": 0.005806010083115322,
+   "PR_AUC": 0.5587424946695843,
+   "Brier": 0.13390904600896697
+  },
+  "Gradient Boosting": {
+   "ROC_AUC": 0.7821797667805238,
+   "ROC_AUC_sd": 0.006685973868622555,
+   "PR_AUC": 0.5503388608184352,
+   "Brier": 0.13481952332072455
+  },
+  "Tuned Gradient Boosting": {
+   "ROC_AUC": 0.7858453065027295,
+   "ROC_AUC_sd": 0.007666287962717072,
+   "PR_AUC": 0.560393666083107,
+   "Brier": 0.1339223840268461
+  }
+ },
+ "best_name": "Tuned Gradient Boosting",
+ "briers": {
+  "Uncalibrated": 0.13555864700618855,
+  "sigmoid": 0.1352735510356754,
+  "isotonic": 0.13534483091937566
+ },
+ "cal_name": "sigmoid",
+ "threshold": 0.14,
+ "sensitivity": {
+  "3": 0.31,
+  "5": 0.14,
+  "10": 0.08
+ },
+ "test": {
+  "roc_auc": 0.7901123578438646,
+  "ci": [
+   0.7762089925236008,
+   0.8034983084009975
+  ],
+  "pr_auc": 0.5649550444118371,
+  "brier": 0.13355736444316896,
+  "accuracy": 0.6208910395461371,
+  "precision": 0.3490746649649011,
+  "recall": 0.8250377073906485,
+  "f1": 0.4905829596412556,
+  "tn": 2627,
+  "fp": 2040,
+  "fn": 232,
+  "tp": 1094,
+  "base_rate": 0.22125813449023862,
+  "accuracy_at_half": 0.8196228933756049,
+  "recall_at_half": 0.3453996983408748,
+  "cost_model": 3200,
+  "cost_none": 6630,
+  "cost_all": 4667
+ },
+ "gains": [
+  {
+   "decile": 1,
+   "customers": 600,
+   "defaulters": 422,
+   "default_rate": 0.7033333333333334,
+   "cumulative_capture": 0.31825037707390647,
+   "lift": 3.1787908496732027
+  },
+  {
+   "decile": 2,
+   "customers": 599,
+   "defaulters": 251,
+   "default_rate": 0.41903171953255425,
+   "cumulative_capture": 0.5075414781297134,
+   "lift": 1.8938590461226226
+  },
+  {
+   "decile": 3,
+   "customers": 599,
+   "defaulters": 170,
+   "default_rate": 0.2838063439065108,
+   "cumulative_capture": 0.6357466063348416,
+   "lift": 1.2826933778519753
+  },
+  {
+   "decile": 4,
+   "customers": 600,
+   "defaulters": 111,
+   "default_rate": 0.185,
+   "cumulative_capture": 0.7194570135746606,
+   "lift": 0.8361274509803921
+  },
+  {
+   "decile": 5,
+   "customers": 599,
+   "defaulters": 117,
+   "default_rate": 0.19532554257095158,
+   "cumulative_capture": 0.8076923076923077,
+   "lift": 0.8827948541687125
+  },
+  {
+   "decile": 6,
+   "customers": 599,
+   "defaulters": 89,
+   "default_rate": 0.14858096828046743,
+   "cumulative_capture": 0.8748114630467572,
+   "lift": 0.6715277095813282
+  },
+  {
+   "decile": 7,
+   "customers": 600,
+   "defaulters": 66,
+   "default_rate": 0.11,
+   "cumulative_capture": 0.9245852187028658,
+   "lift": 0.497156862745098
+  },
+  {
+   "decile": 8,
+   "customers": 599,
+   "defaulters": 42,
+   "default_rate": 0.07011686143572621,
+   "cumulative_capture": 0.9562594268476622,
+   "lift": 0.3169007168810763
+  },
+  {
+   "decile": 9,
+   "customers": 599,
+   "defaulters": 36,
+   "default_rate": 0.06010016694490818,
+   "cumulative_capture": 0.9834087481146304,
+   "lift": 0.2716291858980654
+  },
+  {
+   "decile": 10,
+   "customers": 599,
+   "defaulters": 22,
+   "default_rate": 0.03672787979966611,
+   "cumulative_capture": 1.0,
+   "lift": 0.1659956136043733
+  }
+ ],
+ "importance": {
+  "PAY_1": 0.10211050380239742,
+  "MONTHS_LATE": 0.04725771978484515,
+  "MAX_DELAY": 0.03198121353034361,
+  "PAY_RATIO": 0.011006434883465078,
+  "BILL_AMT1": 0.008661758841396328,
+  "UTILISATION": 0.008277402207164653,
+  "LIMIT_BAL": 0.004534760363310852,
+  "AVG_PAID": 0.003921901683509465
+ },
+ "fairness": [
+  {
+   "attribute": "SEX",
+   "group": "1",
+   "n": 2386,
+   "actual_rate": 0.24853310980720872,
+   "mean_predicted": 0.23132049647594002,
+   "flag_rate": 0.5549036043587594,
+   "recall": 0.8111298482293423,
+   "false_positive_rate": 0.4701617401003904,
+   "precision": 0.3632930513595166
+  },
+  {
+   "attribute": "SEX",
+   "group": "2",
+   "n": 3607,
+   "actual_rate": 0.20321596894926533,
+   "mean_predicted": 0.211424424748239,
+   "flag_rate": 0.5018020515663987,
+   "recall": 0.8362892223738063,
+   "false_positive_rate": 0.4164926931106472,
+   "precision": 0.33867403314917127
+  },
+  {
+   "attribute": "AGE_GROUP",
+   "group": "21-29",
+   "n": 1925,
+   "actual_rate": 0.2135064935064935,
+   "mean_predicted": 0.23320452296567043,
+   "flag_rate": 0.5636363636363636,
+   "recall": 0.8637469586374696,
+   "false_positive_rate": 0.4821664464993395,
+   "precision": 0.3271889400921659
+  },
+  {
+   "attribute": "AGE_GROUP",
+   "group": "30-39",
+   "n": 2227,
+   "actual_rate": 0.20296362819937136,
+   "mean_predicted": 0.20610301440365092,
+   "flag_rate": 0.49034575662325997,
+   "recall": 0.8030973451327433,
+   "false_positive_rate": 0.41070422535211265,
+   "precision": 0.3324175824175824
+  },
+  {
+   "attribute": "AGE_GROUP",
+   "group": "40-49",
+   "n": 1307,
+   "actual_rate": 0.25325172149961744,
+   "mean_predicted": 0.21271678059959565,
+   "flag_rate": 0.5026778882938026,
+   "recall": 0.7885196374622356,
+   "false_positive_rate": 0.4057377049180328,
+   "precision": 0.3972602739726027
+  },
+  {
+   "attribute": "AGE_GROUP",
+   "group": "50+",
+   "n": 534,
+   "actual_rate": 0.24719101123595505,
+   "mean_predicted": 0.2408383008033208,
+   "flag_rate": 0.5617977528089888,
+   "recall": 0.8712121212121212,
+   "false_positive_rate": 0.4601990049751244,
+   "precision": 0.38333333333333336
+  },
+  {
+   "attribute": "EDUCATION",
+   "group": "1",
+   "n": 2160,
+   "actual_rate": 0.18518518518518517,
+   "mean_predicted": 0.19495168497548257,
+   "flag_rate": 0.4787037037037037,
+   "recall": 0.81,
+   "false_positive_rate": 0.4034090909090909,
+   "precision": 0.31334622823984526
+  },
+  {
+   "attribute": "EDUCATION",
+   "group": "2",
+   "n": 2722,
+   "actual_rate": 0.2369581190301249,
+   "mean_predicted": 0.22984351567290362,
+   "flag_rate": 0.5367376928728875,
+   "recall": 0.8170542635658915,
+   "false_positive_rate": 0.4496870486278286,
+   "precision": 0.3607118412046543
+  },
+  {
+   "attribute": "EDUCATION",
+   "group": "3",
+   "n": 1014,
+   "actual_rate": 0.267258382642998,
+   "mean_predicted": 0.24725042594914798,
+   "flag_rate": 0.5897435897435898,
+   "recall": 0.8745387453874539,
+   "false_positive_rate": 0.4858681022880215,
+   "precision": 0.3963210702341137
+  },
+  {
+   "attribute": "EDUCATION",
+   "group": "4",
+   "n": 97,
+   "actual_rate": 0.10309278350515463,
+   "mean_predicted": 0.17625756224091682,
+   "flag_rate": 0.422680412371134,
+   "recall": 0.6,
+   "false_positive_rate": 0.40229885057471265,
+   "precision": 0.14634146341463414
+  },
+  {
+   "attribute": "MARRIAGE",
+   "group": "1",
+   "n": 2770,
+   "actual_rate": 0.24115523465703972,
+   "mean_predicted": 0.2196585530276308,
+   "flag_rate": 0.5140794223826715,
+   "recall": 0.8098802395209581,
+   "false_positive_rate": 0.4200761179828735,
+   "precision": 0.37991573033707865
+  },
+  {
+   "attribute": "MARRIAGE",
+   "group": "2",
+   "n": 3152,
+   "actual_rate": 0.2036802030456853,
+   "mean_predicted": 0.21916733161716995,
+   "flag_rate": 0.5304568527918782,
+   "recall": 0.8457943925233645,
+   "false_positive_rate": 0.449800796812749,
+   "precision": 0.32476076555023925
+  },
+  {
+   "attribute": "MARRIAGE",
+   "group": "3",
+   "n": 71,
+   "actual_rate": 0.22535211267605634,
+   "mean_predicted": 0.21505610583991594,
+   "flag_rate": 0.5352112676056338,
+   "recall": 0.625,
+   "false_positive_rate": 0.509090909090909,
+   "precision": 0.2631578947368421
+  }
+ ]
+}
